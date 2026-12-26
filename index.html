@@ -1,150 +1,824 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alexander Dheins — Portfolio &amp; Repository Hub</title>
+  <meta name="description" content="Portafolio interactivo estilo sistema operativo Linux moderno de Alexander Dheins. Repositorios, proyectos en producción, terminal interactiva y accesos directos." />
+  <meta name="theme-color" content="#050506" />
 
-  <title>Alexander Dheins</title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="assets/img/site-favicon.ico" />
+  <link rel="shortcut icon" href="assets/img/site-favicon.ico" />
+  <link rel="apple-touch-icon" href="assets/img/system-logo.png" />
 
-  <!-- Favicons -->
-  <link href="assets/img/milogo.png" rel="icon">
-  <link href="assets/img/milogo.png" rel="apple-touch-icon">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
-
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-
-  <!-- Main CSS File -->
-  <link href="assets/css/style.css" rel="stylesheet">
-  <link href="estilodark.css" rel="stylesheet">
-  <script src="scriptdark.js" type="text/javascript" defer></script>
-  <script src="https://kit.fontawesome.com/7d6374d9d5.js" crossorigin="anonymous"></script>
-
-
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="os/css/lexos.css" />
 </head>
-
 <body>
 
-  <!-- ======= Mobile nav toggle button ======= -->
-  <!-- <button type="button" class="mobile-nav-toggle d-xl-none"><i class="bi bi-list mobile-nav-toggle"></i></button> -->
-  <i class="bi bi-list mobile-nav-toggle d-lg-none"></i>
-  <!-- ======= Header ======= -->
-  <header id="header" class="d-flex flex-column justify-content-center">
+  <!-- Wallpaper & Atmospheric Backdrop -->
+  <div id="osWallpaper" class="os-wallpaper" data-wall="misti" aria-hidden="true">
+    <div class="wallpaper-orb orb-1"></div>
+    <div class="wallpaper-orb orb-2"></div>
+  </div>
 
-    <nav id="navbar" class="navbar nav-menu">
-      <ul>
-        <li><a href="#hero" class="nav-link scrollto active"><i class="bx bx-home"></i> <span>Inicio</span></a></li>
-        <li><a href="#about" class="nav-link scrollto"><i class="bx bx-user"></i> <span>Acerca de</span></a></li>
-      </ul>
-    </nav><!-- .nav-menu -->
-    
-  </header><!-- End Header -->
-  
-  <!-- ======= Hero Section ======= -->
-  <section id="hero" class="d-flex flex-column justify-content-center">
-    
-    <div class="container" data-aos="zoom-in" data-aos-delay="100">
-      
-      <h1>Alexander Puma Y.</h1>
-      <p>I'm a <span class="typed" data-typed-items=" Designer, Developer, Technical"></span></p>
-      <div class="social-links">
-        <a href="https://www.linkedin.com/in/alexander-p-35b2a1106/" class="linkedin"><i class="bx bxl-linkedin"></i></a>
-        <a href="https://github.com/Alexander-Dheins" class="github"><i class="bx bxl-github"></i></a>
+  <!-- Fast Linux Boot Screen -->
+  <div id="bootScreen" class="boot-screen" role="status" aria-live="polite">
+    <div class="boot-box">
+      <div class="boot-header">
+        <img class="boot-logo-img" src="assets/img/system-logo.png" alt="Logo Alexander Dheins" />
+        <div>
+          <div class="boot-title">Alexander Dheins · Linux Desktop</div>
+          <div class="boot-sub">alexander-dheins.github.io · Arequipa, Perú</div>
+        </div>
+      </div>
+      <div class="boot-lines">
+        <div class="boot-line"><span class="ok">[ OK ]</span>Started Wayland Glass Compositor &amp; System Panel.</div>
+        <div class="boot-line"><span class="ok">[ OK ]</span>Mounted GitHub Repository Hub (@Alexander-Dheins).</div>
+        <div class="boot-line"><span class="ok">[ OK ]</span>Initialized Network Telemetry &amp; Audio Daemon.</div>
+      </div>
+      <div class="boot-progress">
+        <div class="boot-progress-bar"></div>
       </div>
     </div>
-    
-  </section><!-- End Hero -->
-  
-  <main id="main">
-    <!-- ======= About Section ======= -->
-    <section id="about" class="about">
-      
-      <div class="container" data-aos="fade-up">
+  </div>
 
-        <div class="section-title">
-          <h2>Acerca de</h2>
-          <p>Soy Estudiante de las carreras de Tecnologias de la informacion y egresado de la carrera de Ingenieria de Software con Inteligencia Artificial. </p>
-          <p>Actualmente cursando la carrera de Ingeniera de sistemas e informatica</p>
+  <!-- Top Bar (Waybar / Hyprland Floating Panel) -->
+  <header class="waybar" role="banner">
+    <div class="waybar-group waybar-left">
+      <!-- Icon-only System Logo Button -->
+      <button id="btnStartLauncher" class="wb-pill wb-btn wb-logo-only" type="button" title="Buscador rápido (Ctrl+K)" aria-label="Menú principal">
+        <img src="assets/img/system-logo.png" alt="Logo" />
+      </button>
+
+      <!-- Animated Ubuntu / GNOME View Icons (Hidden by default; click to toggle!) -->
+      <nav class="wb-pill wb-workspaces" aria-label="Vistas del sistema">
+        <!-- Ubuntu 9-dot Show Applications / Widgets -->
+        <button class="ws-btn ws-icon-desktop" data-ws="desktop" type="button" data-tip="Escritorio y Widgets" aria-label="Escritorio y Widgets">
+          <svg class="anim-icon" width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+            <rect class="tile t1" x="3.5" y="3.5" width="4" height="4" rx="1"/>
+            <rect class="tile t2" x="10" y="3.5" width="4" height="4" rx="1"/>
+            <rect class="tile t3" x="16.5" y="3.5" width="4" height="4" rx="1"/>
+            <rect class="tile t2" x="3.5" y="10" width="4" height="4" rx="1"/>
+            <rect class="tile t3" x="10" y="10" width="4" height="4" rx="1"/>
+            <rect class="tile t4" x="16.5" y="10" width="4" height="4" rx="1"/>
+            <rect class="tile t3" x="3.5" y="16.5" width="4" height="4" rx="1"/>
+            <rect class="tile t4" x="10" y="16.5" width="4" height="4" rx="1"/>
+            <rect class="tile t1" x="16.5" y="16.5" width="4" height="4" rx="1"/>
+          </svg>
+        </button>
+
+        <!-- Ubuntu Yaru Files / Repositorio Folder -->
+        <button class="ws-btn ws-icon-repos" data-ws="repos" type="button" data-tip="Explorador de Repositorios" aria-label="Explorador de Repositorios">
+          <svg class="anim-icon" width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path class="folder-back" d="M2.5 6.5C2.5 5.4 3.4 4.5 4.5 4.5H9.2L11.2 6.5H19.5C20.6 6.5 21.5 7.4 21.5 8.5V18C21.5 19.1 20.6 20 19.5 20H4.5C3.4 20 2.5 19.1 2.5 18V6.5Z" fill="#C7431A"/>
+            <path class="folder-front" d="M2.5 9.2C2.5 8.4 3.2 7.8 4 7.8H20C20.8 7.8 21.5 8.4 21.5 9.2V18C21.5 19.1 20.6 20 19.5 20H4.5C3.4 20 2.5 19.1 2.5 18V9.2Z" fill="#E95420"/>
+            <rect x="6" y="12.2" width="12" height="1.4" rx="0.7" fill="rgba(255,255,255,0.28)"/>
+          </svg>
+        </button>
+
+        <!-- Ubuntu GNOME Terminal -->
+        <button class="ws-btn ws-icon-shell" data-ws="terminal" type="button" data-tip="Terminal Ubuntu (ZSH)" aria-label="Terminal Ubuntu">
+          <svg class="anim-icon" width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <rect x="2.5" y="3.5" width="19" height="17" rx="3" fill="#2c091f" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M2.5 6.5C2.5 4.84 3.84 3.5 5.5 3.5H18.5C20.16 3.5 21.5 4.84 21.5 6.5V7.5H2.5V6.5Z" fill="rgba(255,255,255,0.14)"/>
+            <polyline class="chevron" points="6.5 11.2 9.8 13.7 6.5 16.2" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <line class="cursor-blink" x1="12" y1="16.2" x2="17" y2="16.2" stroke="#22c55e" stroke-width="2.1" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <!-- Ubuntu User / System Settings -->
+        <button class="ws-btn ws-icon-profile" data-ws="about" type="button" data-tip="Perfil y Sistema" aria-label="Perfil y Sistema">
+          <svg class="anim-icon" width="17" height="17" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.6" fill="rgba(255,255,255,0.06)"/>
+            <circle class="head" cx="12" cy="9.2" r="3.1" fill="currentColor"/>
+            <path class="shoulders" d="M6.4 18.6C7.6 15.8 9.6 14.5 12 14.5C14.4 14.5 16.4 15.8 17.6 18.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </nav>
+
+      <div id="wbActiveWindow" class="wb-pill wb-active-win" title="Vista activa">
+        ~/desktop
+      </div>
+    </div>
+
+    <div class="waybar-group waybar-center">
+      <button id="btnCalendarToggle" class="wb-pill wb-btn wb-clock" type="button" title="Calendario">
+        <span id="topClockText">--:--</span>
+      </button>
+    </div>
+
+    <div class="waybar-group waybar-right">
+      <!-- Social Links moved from dock to Top Bar next to CPU/RAM/GH -->
+      <div class="wb-pill wb-socials" aria-label="Redes sociales">
+        <a class="wb-social-link" href="https://github.com/Alexander-Dheins" target="_blank" rel="noopener noreferrer" title="GitHub (@Alexander-Dheins)" aria-label="GitHub">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+        </a>
+        <a class="wb-social-link" href="https://www.linkedin.com/in/alexander-puma" target="_blank" rel="noopener noreferrer" title="LinkedIn (Alexander Puma)" aria-label="LinkedIn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+      </div>
+
+      <!-- Network Icon-Only Button (IP only shown when clicked!) -->
+      <button id="btnNetToggle" class="wb-pill wb-btn wb-icon-btn wb-net-pill" type="button" title="Red e IP pública (clic para ver IP)" aria-label="Red e IP pública">
+        <svg class="net-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+          <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+          <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+          <circle cx="12" cy="20" r="1.2" fill="currentColor" stroke="none"/>
+        </svg>
+      </button>
+
+      <!-- Always-Speaker Volume Button (Default 20%) -->
+      <button id="btnAudioToggle" class="wb-pill wb-btn wb-icon-btn wb-audio-btn" type="button" title="Volumen (20%)" aria-label="Volumen">
+        <svg id="audioIconSvg" width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <path d="M11 5L6.5 9H3C2.45 9 2 9.45 2 10V14C2 14.55 2.45 15 3 15H6.5L11 19V5Z" fill="currentColor"/>
+          <path d="M15.2 8.8a4.8 4.8 0 0 1 0 6.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M18.4 5.8a9 9 0 0 1 0 12.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <!-- Search Trigger -->
+      <button id="btnSearchPill" class="wb-pill wb-btn wb-icon-btn" type="button" title="Buscar (Ctrl+K)" aria-label="Buscar">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </button>
+
+      <!-- Lock Screen -->
+      <button id="btnLockScreen" class="wb-pill wb-btn wb-icon-btn" type="button" title="Bloquear pantalla" aria-label="Bloquear pantalla">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Calendar Popover -->
+  <aside id="calendarPopover" class="tray-popover calendar-popover" aria-label="Calendario">
+    <div class="cal-header">
+      <span id="calMonthTitle">Diciembre 2026</span>
+      <span style="color: var(--accent); font-size: 0.7rem;">UTC-5 · PE</span>
+    </div>
+    <div id="calGrid" class="cal-grid"></div>
+  </aside>
+
+  <!-- Network / Public IP Popover -->
+  <aside id="netPopover" class="tray-popover net-popover" aria-label="Información de red">
+    <div class="popover-head">
+      <span class="popover-title">Conexión de Red</span>
+      <span id="netStatusBadge" class="status-pill-online">ONLINE</span>
+    </div>
+    <div class="net-info-rows">
+      <div class="net-row"><span>IP Pública</span><strong id="netPopIp">Detectando...</strong></div>
+      <div class="net-row"><span>Protocolo</span><strong>IPv4 / HTTPS</strong></div>
+      <div class="net-row"><span>Estado</span><strong id="netOnlineState">Conectado</strong></div>
+    </div>
+    <button id="btnCopyIp" class="popover-action-btn" type="button">Copiar dirección IP</button>
+  </aside>
+
+  <!-- Compact Volume Control Popover (linked to Desktop Apple Mini-Player) -->
+  <aside id="audioPopover" class="tray-popover audio-popover" aria-label="Control de volumen">
+    <div class="popover-head">
+      <span class="popover-title">Volumen del Sistema</span>
+      <span id="audioStateBadge" class="status-pill-muted">PAUSA</span>
+    </div>
+    <div class="audio-vol-row">
+      <button id="btnAudioMute" class="audio-mute-btn" type="button" title="Silenciar" aria-label="Silenciar">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+      </button>
+      <input id="audioVolumeSlider" class="audio-slider" type="range" min="0" max="100" value="20" aria-label="Volumen" />
+      <span id="audioVolumeVal" class="audio-vol-val">20%</span>
+    </div>
+  </aside>
+
+  <audio id="osAudioPlayer" loop preload="none"></audio>
+
+  <!-- Main Desktop Canvas (Clean Wallpaper by Default!) -->
+  <main class="os-desktop" id="osDesktop" aria-label="Escritorio">
+    <!-- Left Column: Desktop App & Project Shortcuts -->
+    <aside id="desktopIcons" class="desktop-icons" aria-label="Accesos directos del escritorio"></aside>
+
+    <!-- Clean Desktop Center Area -->
+    <div class="desktop-stage">
+      <!-- Minimal Clean-Desktop Clock Watermark (shown when no view is open) -->
+      <section id="desktopIdleHero" class="desktop-idle-hero" aria-label="Reloj de escritorio">
+        <div id="idleClock" class="idle-clock">15:30</div>
+        <div id="idleDate" class="idle-date">viernes, 25 de diciembre</div>
+        <div class="idle-badge">
+          <span>Alexander Dheins · Arequipa, Perú</span>
         </div>
 
-        <div class="row">
-          <div class="col-lg-4">
-            <img src="assets/img/perfilharry.jpeg" class="img-fluid" alt="">
-          </div>
-          <div class="col-lg-8 pt-4 pt-lg-0 content">
-            <h3>Software enginnier &amp; IT support</h3>
-            <p class="fst-italic">
-              Me gusta el mundo de la tecnologia aqui dispongo un poco de mis datos personales internauta.
-            </p>
-            <div class="row">
-              <div class="col-lg-6">
-                <ul>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Correo:</strong> <span>testdev@lexaqpdev.com</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Sitio Oficial:</strong> <span>lexaqpdev.com</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Ciudad:</strong> <span>Arequipa, Peru</span></li>
-                </ul>
-              </div>
-              <div class="col-lg-6">
-                <ul>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Rango:</strong> <span>Semi-Junior</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Freelance:</strong> <span>Absent</span></li>
-                </ul>
-              </div>
+        <!-- Apple Glass Floating Now-Playing Mini-Player (Compact, Pure Glass, Stationary) -->
+        <div id="applePlayer" class="apple-player" role="region" aria-label="Reproductor de música">
+          <div class="ap-top">
+            <div class="ap-artwork" id="audioDisc">
+              <img id="audioCoverImg" src="assets/audio/appaloosa-bones.jpg" alt="Appaloosa Bones — Gregory Alan Isakov" />
             </div>
-            <p>
-              Tambien soy parte de la organizacion GDG AREQUIPA, una comunidad de GOOGLE para nuevos programadores en donde se
-              hace Mettups y torneos.
-            </p>
+
+            <div class="ap-track-info">
+              <div id="audioTrackTitle" class="ap-title">Sweet Heat Lightning</div>
+              <div id="audioTrackSub" class="ap-artist">Gregory Alan Isakov · Appaloosa Bones</div>
+            </div>
+          </div>
+
+          <!-- Modern Flowing Silk Wave Interactive Scrubber -->
+          <div class="ap-wave-scrubber" id="apWaveScrubber" role="slider" aria-label="Progreso de la canción" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+            <canvas id="apWaveCanvas" class="ap-wave-canvas" width="320" height="30"></canvas>
+            <div class="ap-scrub-rail">
+              <div id="apProgressFill" class="ap-progress-fill"></div>
+              <div id="apProgressThumb" class="ap-progress-thumb"></div>
+            </div>
+          </div>
+
+          <div class="ap-time-row">
+            <span id="apTimeCur">0:00</span>
+            <span id="apTimeDur">4:46</span>
+          </div>
+
+          <div class="ap-controls">
+            <button id="btnApBack10" class="ap-ctrl-btn" type="button" title="Retroceder 10s" aria-label="Retroceder 10 segundos">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M11 18V6l-8.5 6 8.5 6zm.5-6 8.5 6V6l-8.5 6z"/></svg>
+            </button>
+
+            <button id="btnAudioPlay" class="ap-play-btn" type="button" title="Reproducir / Pausar" aria-label="Reproducir o pausar">
+              <svg id="playIconSvg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+            </button>
+
+            <button id="btnApFwd10" class="ap-ctrl-btn" type="button" title="Adelantar 10s" aria-label="Adelantar 10 segundos">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z"/></svg>
+            </button>
           </div>
         </div>
+      </section>
 
-      </div>
-    </section><!-- End About Section -->
+      <!-- Toggleable Desktop Widgets Panel (HIDDEN BY DEFAULT until user clicks Desktop icon!) -->
+      <section id="desktopWidgetsPanel" class="widgets-canvas widgets-hidden" aria-label="Panel de widgets" aria-hidden="true">
 
+        <!-- Widget 1: Neofetch / Identity -->
+        <article class="os-widget widget-identity">
+          <div class="widget-head">
+            <div class="widget-title">neofetch · user@linux</div>
+            <button class="widget-action" data-open-win="win-about" type="button">whoami.cfg</button>
+          </div>
 
-  </main><!-- End #main -->
+          <div class="identity-top">
+            <div class="identity-avatar-wrap">
+              <img id="idAvatar" class="identity-avatar" src="assets/img/perfilharry.jpeg" alt="Alexander Dheins" />
+            </div>
+            <div>
+              <h1 id="idName" class="identity-name">Alexander Dheins</h1>
+              <div id="idHandle" class="identity-handle">@Alexander-Dheins</div>
+              <div id="idRole" class="identity-role">Full-Stack Developer &amp; Systems Engineer</div>
+            </div>
+          </div>
 
-  <!-- ======= Footer ======= -->
-  <footer id="footer">
-    <div class="container">
-      <h3>Alexander P. Ylachoque</h3>
-      <p>Mis redes sociales.</p>
-      <div class="social-links">
-        <a href="https://www.instagram.com/dheinsalexander/" class="instagram"><i class="bx bxl-instagram"></i></a>
-        <a href="https://www.linkedin.com/in/alexander-p-35b2a1106/" class="linkedin"><i class="bx bxl-linkedin"></i></a>
-      </div>
-      
-      
+          <div class="neofetch-grid">
+            <div class="nf-row"><span class="nf-key">OS:</span><span class="nf-val">Linux 26.12</span></div>
+            <div class="nf-row"><span class="nf-key">WM:</span><span class="nf-val">HyprWeb Glass</span></div>
+            <div class="nf-row"><span class="nf-key">ORG:</span><span class="nf-val">Dimarza SAC · GDG</span></div>
+            <div class="nf-row"><span class="nf-key">LOC:</span><span class="nf-val">Arequipa, Perú</span></div>
+            <div class="nf-row"><span class="nf-key">STACK:</span><span class="nf-val">TS · Rust · Node</span></div>
+            <div class="nf-row"><span class="nf-key">UPTIME:</span><span id="nfUptime" class="nf-val">00:00:00</span></div>
+          </div>
+
+          <div class="identity-stats">
+            <div class="stat-card">
+              <div id="statRepos" class="num">21</div>
+              <div class="lbl">Repositorios</div>
+            </div>
+            <div class="stat-card">
+              <div id="statStars" class="num">32</div>
+              <div class="lbl">GitHub Stars</div>
+            </div>
+            <div class="stat-card">
+              <div id="statLive" class="num">8</div>
+              <div class="lbl">Demos Live</div>
+            </div>
+          </div>
+
+          <div class="identity-actions">
+            <a class="os-chip-link primary" href="https://github.com/Alexander-Dheins" target="_blank" rel="noopener noreferrer">
+              GitHub ↗
+            </a>
+            <a class="os-chip-link" href="https://lexpy.dev/" target="_blank" rel="noopener noreferrer">
+              lexpy.dev ↗
+            </a>
+            <a class="os-chip-link" href="https://www.linkedin.com/in/alexander-puma" target="_blank" rel="noopener noreferrer">
+              LinkedIn ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Widget 2: System Telemetry Monitor -->
+        <article class="os-widget widget-telemetry">
+          <div class="widget-head">
+            <div class="widget-title">btop · system monitor</div>
+            <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-secondary);">6.12-arch</span>
+          </div>
+
+          <div class="telemetry-meters">
+            <div class="meter-box">
+              <div class="meter-top">
+                <span class="meter-label">CPU Load</span>
+                <span id="valCpu" class="meter-val">24%</span>
+              </div>
+              <div class="meter-bar"><div id="barCpu" class="meter-fill fill-cpu" style="width: 24%;"></div></div>
+            </div>
+
+            <div class="meter-box">
+              <div class="meter-top">
+                <span class="meter-label">Memory</span>
+                <span id="valRam" class="meter-val">4.6 GB</span>
+              </div>
+              <div class="meter-bar"><div id="barRam" class="meter-fill fill-ram" style="width: 38%;"></div></div>
+            </div>
+
+            <div class="meter-box">
+              <div class="meter-top">
+                <span class="meter-label">Net I/O</span>
+                <span id="valNet" class="meter-val">1.8 MB/s</span>
+              </div>
+              <div class="meter-bar"><div id="barNet" class="meter-fill fill-net" style="width: 45%;"></div></div>
+            </div>
+
+            <div class="meter-box">
+              <div class="meter-top">
+                <span class="meter-label">Compositor</span>
+                <span id="valFps" class="meter-val">60 FPS</span>
+              </div>
+              <div class="meter-bar"><div id="barFps" class="meter-fill fill-fps" style="width: 96%;"></div></div>
+            </div>
+          </div>
+
+          <div class="sparkline-wrap">
+            <div class="sparkline-head">
+              <span>KERNEL CPU STREAM</span>
+              <span id="sparkPeak" style="color: var(--accent);">peak 32%</span>
+            </div>
+            <svg id="cpuSparkline" class="sparkline-svg" viewBox="0 0 280 46" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="sparkGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.42" />
+                  <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.0" />
+                </linearGradient>
+              </defs>
+              <path id="sparkArea" fill="url(#sparkGrad)" d="" />
+              <path id="sparkLine" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="" />
+            </svg>
+          </div>
+
+          <div class="daemon-list">
+            <div class="daemon-item"><span class="daemon-name">lexbar.rs</span><span class="daemon-state">active</span></div>
+            <div class="daemon-item"><span class="daemon-name">git-syncd</span><span class="daemon-state">synced</span></div>
+            <div class="daemon-item"><span class="daemon-name">vercel-edge</span><span class="daemon-state">online</span></div>
+            <div class="daemon-item"><span class="daemon-name">pipewire</span><span class="daemon-state">ready</span></div>
+          </div>
+        </article>
+
+        <!-- Widget 3: Environment, Clock & Theme Switcher -->
+        <article class="os-widget widget-environment">
+          <div class="widget-head">
+            <div class="widget-title">workspace · temas</div>
+            <button class="widget-action" id="btnCloseWidgets" type="button" title="Ocultar widgets">Ocultar ✕</button>
+          </div>
+
+          <div>
+            <div id="envClockBig" class="env-clock-big">15:30</div>
+            <div id="envDateSub" class="env-date-sub">viernes, 25 de diciembre</div>
+          </div>
+
+          <div class="env-location">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Arequipa, Perú · UTC-5
+          </div>
+
+          <div>
+            <div class="accent-label" style="margin-bottom: 6px;">Wallpaper del sistema</div>
+            <div id="wallThumbs" class="wall-thumbs"></div>
+          </div>
+
+          <div class="accent-row">
+            <span class="accent-label">Acento Linux</span>
+            <div id="accentDots" class="accent-dots"></div>
+          </div>
+        </article>
+
+        <!-- Widget 4: Live GitHub Repository Hub -->
+        <article class="os-widget widget-repos">
+          <div class="widget-head">
+            <div class="widget-title">git-hub · repositorios públicos</div>
+            <button class="widget-action" data-open-win="win-repos" type="button">Abrir Gestor Completo ↗</button>
+          </div>
+
+          <div class="repo-toolbar">
+            <input id="widgetRepoSearch" class="os-search-input" type="search" placeholder="Filtrar repositorios por nombre, lenguaje o descripción..." aria-label="Buscar repositorios" />
+            <div id="widgetRepoFilters" class="repo-filter-pills">
+              <button class="filter-pill active" data-filter="all" type="button">Todos</button>
+              <button class="filter-pill" data-filter="live" type="button">Con Demo</button>
+              <button class="filter-pill" data-filter="web" type="button">TS / JS</button>
+              <button class="filter-pill" data-filter="stars" type="button">Destacados</button>
+            </div>
+          </div>
+
+          <div id="widgetRepoGrid" class="repo-cards-grid"></div>
+        </article>
+
+        <!-- Widget 5: Interactive Mini-Terminal -->
+        <article class="os-widget widget-terminal">
+          <div class="widget-head">
+            <div class="widget-title">zsh · terminal rápida</div>
+            <button class="widget-action" data-open-win="win-terminal" type="button">Expandir ↗</button>
+          </div>
+
+          <div class="terminal-body" id="miniTermContainer">
+            <div id="miniTermOutput" class="terminal-output"></div>
+            <div class="term-hints">
+              <button class="term-hint-btn" data-cmd="help" type="button">help</button>
+              <button class="term-hint-btn" data-cmd="repos" type="button">repos</button>
+              <button class="term-hint-btn" data-cmd="neofetch" type="button">neofetch</button>
+              <button class="term-hint-btn" data-cmd="ip" type="button">ip</button>
+              <button class="term-hint-btn" data-cmd="skills" type="button">skills</button>
+            </div>
+            <form id="miniTermForm" class="term-prompt-row" autocomplete="off">
+              <label for="miniTermInput" class="term-prompt">alex@linux:<span class="path">~</span>$</label>
+              <input id="miniTermInput" class="term-input" type="text" placeholder="Escribe 'help' o 'open mineops'..." spellcheck="false" />
+            </form>
+          </div>
+        </article>
+
+      </section>
     </div>
-  </footer><!-- End Footer -->
+  </main>
 
-  <div id="preloader"></div>
-  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <!-- Floating Draggable OS Windows (ALL HIDDEN BY DEFAULT) -->
+  <div id="windowsLayer" class="windows-layer">
 
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/typed.js/typed.min.js"></script>
-  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
+    <!-- Window 1: Ubuntu Nautilus Linux File Explorer (Repositories in Rows) -->
+    <section id="win-repos" class="os-window" style="top: 68px; left: 136px; width: 1040px; height: 590px;" data-title="Repositorio — Archivos">
+      <div class="win-titlebar" data-drag-handle="win-repos">
+        <div class="win-title-center">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M2.5 6.5C2.5 5.4 3.4 4.5 4.5 4.5H9.2L11.2 6.5H19.5C20.6 6.5 21.5 7.4 21.5 8.5V18C21.5 19.1 20.6 20 19.5 20H4.5C3.4 20 2.5 19.1 2.5 18V6.5Z" fill="#C7431A"/>
+            <path d="M2.5 9.2C2.5 8.4 3.2 7.8 4 7.8H20C20.8 7.8 21.5 8.4 21.5 9.2V18C21.5 19.1 20.6 20 19.5 20H4.5C3.4 20 2.5 19.1 2.5 18V9.2Z" fill="#E95420"/>
+          </svg>
+          <span>Archivos — Repositorio</span>
+        </div>
+        <div class="win-titlebar-right">
+          <span class="win-path-pill">/home/alexander/Repositorio</span>
+          <div class="win-controls">
+            <button class="win-ctrl minimize" data-win-min="win-repos" title="Minimizar" aria-label="Minimizar" type="button">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <button class="win-ctrl maximize" data-win-max="win-repos" title="Maximizar / Restaurar" aria-label="Maximizar" type="button">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+            </button>
+            <button class="win-ctrl close" data-win-close="win-repos" title="Cerrar" aria-label="Cerrar" type="button">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
 
-  <!--  Main JS File -->
-  <script src="assets/js/main.js"></script>
+      <!-- Nautilus Explorer Toolbar -->
+      <div class="nautilus-bar">
+        <div class="nautilus-breadcrumb" aria-label="Ruta actual">
+          <span class="nb-seg">Home</span>
+          <span class="nb-sep">/</span>
+          <span class="nb-seg">Alexander-Dheins</span>
+          <span class="nb-sep">/</span>
+          <span class="nb-seg active" id="nautilusCurrentDir">Repositorio</span>
+        </div>
 
+        <div class="nautilus-search-wrap">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="rmSearchInput" class="nautilus-search-input" type="search" placeholder="Buscar en Repositorio..." aria-label="Buscar repositorios" />
+        </div>
+
+        <button id="rmRefreshBtn" class="widget-action" type="button" title="Sincronizar con GitHub">↻ Sincronizar</button>
+      </div>
+
+      <div class="win-content nautilus-body">
+        <div class="repo-manager-layout nautilus-layout">
+          <aside class="rm-sidebar" id="rmSidebar">
+            <div class="rm-sidebar-label">Lugares</div>
+            <button class="rm-cat-btn active" data-rm-cat="all" data-dir-name="Repositorio" type="button">
+              <span class="rm-cat-label"><span class="rm-mini-ico">📁</span>Todos</span>
+              <span class="rm-count" id="cntAll">0</span>
+            </button>
+            <button class="rm-cat-btn" data-rm-cat="live" data-dir-name="Demos Live" type="button">
+              <span class="rm-cat-label"><span class="rm-mini-ico">🌐</span>Con Demo Live</span>
+              <span class="rm-count" id="cntLive">0</span>
+            </button>
+            <button class="rm-cat-btn" data-rm-cat="stars" data-dir-name="Destacados" type="button">
+              <span class="rm-cat-label"><span class="rm-mini-ico">★</span>Destacados</span>
+              <span class="rm-count" id="cntStars">0</span>
+            </button>
+            <button class="rm-cat-btn" data-rm-cat="web" data-dir-name="Web · TS · JS" type="button">
+              <span class="rm-cat-label"><span class="rm-mini-ico">⚡</span>Web / TS / JS</span>
+              <span class="rm-count" id="cntWeb">0</span>
+            </button>
+            <button class="rm-cat-btn" data-rm-cat="systems" data-dir-name="Sistemas" type="button">
+              <span class="rm-cat-label"><span class="rm-mini-ico">⚙</span>Rust / C# / Java / PHP</span>
+              <span class="rm-count" id="cntSys">0</span>
+            </button>
+
+            <div class="rm-sidebar-label" style="margin-top: 10px;">Remotos</div>
+            <a class="rm-cat-btn" href="https://github.com/Alexander-Dheins?tab=repositories" target="_blank" rel="noopener noreferrer">
+              <span class="rm-cat-label">GitHub ↗</span>
+            </a>
+            <a class="rm-cat-btn" href="https://lexpy.dev/" data-internal-url="https://lexpy.dev/" data-internal-title="lexpy.dev" data-internal-repo="https://github.com/Alexander-Dheins/lexpy_cloud_portfolio" target="_blank" rel="noopener noreferrer">
+              <span class="rm-cat-label">lexpy.dev ↗</span>
+            </a>
+          </aside>
+
+          <div class="rm-main nautilus-list-pane">
+            <!-- Linux File Manager Details Header (Sortable!) -->
+            <div class="nautilus-list-head" role="row">
+              <button class="nl-col nl-col-name sort-btn" data-sort="name" type="button">Nombre <span class="sort-ind"></span></button>
+              <button class="nl-col nl-col-lang sort-btn" data-sort="language" type="button">Tipo <span class="sort-ind"></span></button>
+              <button class="nl-col nl-col-size sort-btn" data-sort="size" type="button">Tamaño <span class="sort-ind"></span></button>
+              <button class="nl-col nl-col-date sort-btn active-sort" data-sort="created_at" type="button">Fecha de creación <span class="sort-ind">↓</span></button>
+              <div class="nl-col nl-col-actions">Acciones</div>
+            </div>
+
+            <!-- File Explorer Rows Container -->
+            <div id="rmRepoList" class="nautilus-rows" role="list"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nautilus-statusbar">
+        <span id="nautilusStatusCount">0 elementos</span>
+        <span>Doble clic en una fila para abrir · Clic en columnas para ordenar</span>
+      </div>
+    </section>
+
+    <!-- Window 2: Full Interactive Terminal -->
+    <section id="win-terminal" class="os-window" style="top: 94px; left: 190px; width: 760px; height: 470px;" data-title="Terminal — alex@linux:~">
+      <div class="win-titlebar" data-drag-handle="win-terminal">
+        <div class="win-title-center">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          <span>Alacritty — zsh</span>
+        </div>
+        <div class="win-titlebar-right">
+          <span class="win-path-pill">alex@linux:~/repos</span>
+          <div class="win-controls">
+            <button class="win-ctrl minimize" data-win-min="win-terminal" title="Minimizar" aria-label="Minimizar" type="button">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <button class="win-ctrl maximize" data-win-max="win-terminal" title="Maximizar / Restaurar" aria-label="Maximizar" type="button">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+            </button>
+            <button class="win-ctrl close" data-win-close="win-terminal" title="Cerrar" aria-label="Cerrar" type="button">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="win-content" style="padding: 12px; display: flex; flex-direction: column;">
+        <div class="terminal-body" style="height: 100%; flex: 1;">
+          <div id="fullTermOutput" class="terminal-output"></div>
+          <form id="fullTermForm" class="term-prompt-row" autocomplete="off">
+            <label for="fullTermInput" class="term-prompt">alex@linux:<span class="path">~/repos</span>$</label>
+            <input id="fullTermInput" class="term-input" type="text" placeholder="Escribe un comando (help, repos, ip, open lexbar, neofetch, clear)..." spellcheck="false" />
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Window 3: About / System Profile -->
+    <section id="win-about" class="os-window" style="top: 76px; left: 150px; width: 840px; height: 560px;" data-title="Perfil y Sistema — whoami.cfg">
+      <div class="win-titlebar" data-drag-handle="win-about">
+        <div class="win-title-center">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+          <span>Sistema y Perfil Profesional</span>
+        </div>
+        <div class="win-titlebar-right">
+          <span class="win-path-pill">/etc/profile/whoami.cfg</span>
+          <div class="win-controls">
+            <button class="win-ctrl minimize" data-win-min="win-about" title="Minimizar" aria-label="Minimizar" type="button">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <button class="win-ctrl maximize" data-win-max="win-about" title="Maximizar / Restaurar" aria-label="Maximizar" type="button">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+            </button>
+            <button class="win-ctrl close" data-win-close="win-about" title="Cerrar" aria-label="Cerrar" type="button">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="win-content about-win-content">
+        <div class="about-layout">
+          <div class="about-card">
+            <img class="about-avatar" src="assets/img/perfilharry.jpeg" alt="Alexander PY." />
+            <div>
+              <h2 style="font-size: 1.06rem; font-weight: 700;">Alexander PY.</h2>
+              <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent); margin-top: 2px;">@Alexander-Dheins</div>
+            </div>
+            <div style="font-size: 0.73rem; color: var(--text-secondary); line-height: 1.35;">
+              Dimarza Corp. · Systems Lex Peru<br />Arequipa, Perú
+            </div>
+            <div id="aboutSocialLinks" style="display: flex; flex-direction: column; gap: 5px; width: 100%; margin-top: 2px;"></div>
+            <div id="aboutBadgesRow" class="about-badges-row" aria-label="Certificaciones"></div>
+          </div>
+
+          <div class="about-main-col">
+            <h3 class="about-sec-heading">Mi Trayectoria</h3>
+            <div id="aboutTrajectoryList" class="trajectory-timeline"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Window 4: Built-in Linux Web Browser (Multi-Tab Internal Viewer) -->
+    <section id="win-browser" class="os-window os-browser-window" style="top: 62px; left: 112px; width: 1080px; height: 660px;" data-title="Navegador Web">
+      <div class="win-titlebar browser-titlebar" data-drag-handle="win-browser">
+        <div class="browser-tabs-group">
+          <div id="browserTabs" class="browser-tabs" role="tablist" aria-label="Pestañas abiertas"></div>
+          <button id="btnBrowserNewTab" class="browser-tab-add" type="button" title="Nueva pestaña (lexpy.cloud)">+</button>
+        </div>
+
+        <div class="win-controls">
+          <button class="win-ctrl minimize" data-win-min="win-browser" title="Minimizar" aria-label="Minimizar" type="button">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <button class="win-ctrl maximize" data-win-max="win-browser" title="Maximizar / Restaurar" aria-label="Maximizar" type="button">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+          </button>
+          <button class="win-ctrl close" data-win-close="win-browser" title="Cerrar navegador" aria-label="Cerrar navegador" type="button">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="browser-toolbar">
+        <div class="browser-nav-btns">
+          <button id="btnBrowserBack" class="b-nav-btn" type="button" title="Atrás" aria-label="Atrás">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button id="btnBrowserFwd" class="b-nav-btn" type="button" title="Adelante" aria-label="Adelante">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <button id="btnBrowserReload" class="b-nav-btn" type="button" title="Recargar página" aria-label="Recargar">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+          </button>
+        </div>
+
+        <form id="browserUrlForm" class="browser-url-bar" autocomplete="off">
+          <svg class="url-lock-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <input id="browserUrlInput" class="browser-url-input" type="text" placeholder="https://..." spellcheck="false" aria-label="Dirección web" />
+        </form>
+
+        <div class="browser-ext-actions">
+          <a id="btnBrowserRepo" class="b-action-pill hidden" href="#" target="_blank" rel="noopener noreferrer" title="Ver código en GitHub">
+            GitHub ↗
+          </a>
+          <a id="btnBrowserExternal" class="b-action-pill primary" href="#" target="_blank" rel="noopener noreferrer" title="Abrir en pestaña nueva del navegador">
+            Abrir fuera ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="browser-viewport-wrap">
+        <div id="browserLoadBar" class="browser-load-bar"></div>
+        <div id="browserLoadingOverlay" class="browser-loading-overlay">
+          <div class="browser-spinner"></div>
+          <span id="browserLoadingText">Cargando sitio web...</span>
+        </div>
+        <div id="browserBlockedOverlay" class="browser-blocked-overlay" aria-hidden="true">
+          <div class="browser-blocked-card">
+            <div class="bb-badge">
+              <span class="bb-dot"></span>
+              <span>X-Frame-Options: SAMEORIGIN</span>
+            </div>
+            <h3 id="bbTitle" class="bb-title">lexpy.dev</h3>
+            <p id="bbDesc" class="bb-desc">Este servidor restringe la carga dentro de un iframe por política de seguridad.</p>
+            <div id="bbUrl" class="bb-url">https://lexpy.dev/</div>
+            <div class="bb-actions">
+              <a id="bbOpenExt" class="b-action-pill primary bb-btn" href="https://lexpy.dev/" target="_blank" rel="noopener noreferrer">Abrir sitio en pestaña nueva ↗</a>
+              <button id="bbForceTry" class="b-action-pill bb-btn" type="button">Intentar cargar aquí</button>
+            </div>
+          </div>
+        </div>
+        <iframe
+          id="browserIframe"
+          class="browser-iframe"
+          title="Navegador interno"
+          sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+
+      <div class="browser-statusbar">
+        <span id="browserStatusText">Listo</span>
+        <span class="browser-status-hint">Si algún sitio bloquea carga embebida, usa <strong>Abrir fuera ↗</strong> (o Ctrl+Click en la barra).</span>
+      </div>
+    </section>
+
+    <!-- Window 5: Built-in Linux PDF Document Viewer (Mi CV) -->
+    <section id="win-cv" class="os-window" style="top: 60px; left: 168px; width: 920px; height: 650px;" data-title="Mi CV — Visor PDF">
+      <div class="win-titlebar" data-drag-handle="win-cv">
+        <div class="win-title-center">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M5 3.5C5 2.67 5.67 2 6.5 2H14.2L19 6.8V20.5C19 21.33 18.33 22 17.5 22H6.5C5.67 22 5 21.33 5 20.5V3.5Z" fill="#f4f4f5"/>
+            <path d="M14 2V7H19" fill="#d4d4d8"/>
+            <rect x="3.5" y="12.5" width="17" height="6" rx="1.6" fill="#dc2626"/>
+            <text x="12" y="17" text-anchor="middle" fill="#ffffff" font-size="4.9" font-weight="800" font-family="sans-serif">PDF</text>
+          </svg>
+          <span>Mi CV — Documento PDF</span>
+        </div>
+        <div class="win-titlebar-right">
+          <span class="win-path-pill">/home/alexander/CV-Alexander-Puma.pdf</span>
+          <div class="win-controls">
+            <button class="win-ctrl minimize" data-win-min="win-cv" title="Minimizar" aria-label="Minimizar" type="button">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <button class="win-ctrl maximize" data-win-max="win-cv" title="Maximizar / Restaurar" aria-label="Maximizar" type="button">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+            </button>
+            <button class="win-ctrl close" data-win-close="win-cv" title="Cerrar" aria-label="Cerrar" type="button">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cv-toolbar">
+        <span class="cv-file-meta">CV-Alexander-Puma.pdf · Documento PDF</span>
+        <div class="browser-ext-actions">
+          <a class="b-action-pill" href="assets/docs/CV-Alexander-Puma.pdf" download="CV-Alexander-Puma.pdf">Descargar ↓</a>
+          <a class="b-action-pill primary" href="assets/docs/CV-Alexander-Puma.pdf" target="_blank" rel="noopener noreferrer">Abrir fuera ↗</a>
+        </div>
+      </div>
+
+      <div class="cv-viewer-wrap">
+        <iframe id="cvPdfIframe" class="cv-pdf-iframe" title="CV Alexander Puma (PDF)"></iframe>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Hover Window Preview Card for Bottom Taskbar (KDE Plasma / Wayland style) -->
+  <div id="dockPreviewCard" class="dock-preview-card" role="tooltip" aria-hidden="true">
+    <div class="dp-mini-win">
+      <div class="dp-mini-bar">
+        <span id="dpTitle" class="dp-bar-title">Proyecto</span>
+        <div class="dp-win-actions">
+          <span class="dp-action-dot"></span>
+          <span class="dp-action-dot"></span>
+          <span class="dp-action-dot close"></span>
+        </div>
+      </div>
+      <div class="dp-preview-viewport">
+        <div class="dp-browser-strip">
+          <span class="dp-status-dot"></span>
+          <span id="dpUrl" class="dp-url">https://...</span>
+        </div>
+        <div class="dp-desc" id="dpDesc">Descripción</div>
+      </div>
+      <div class="dp-footer">
+        <span id="dpTech">Tech</span>
+        <span class="dp-open-hint">Click → Abrir aquí</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Menu Bar / Authentic Linux Taskbar (Projects Direct Links) -->
+  <nav class="os-dock-wrapper" aria-label="Barra de programas y enlaces directos a proyectos">
+    <div id="osDock" class="os-dock"></div>
+  </nav>
+
+  <!-- Rofi / Spotlight Quick Launcher (Ctrl+K) -->
+  <div id="launcherOverlay" class="launcher-overlay" role="dialog" aria-modal="true" aria-label="Buscador rápido">
+    <div class="launcher-box">
+      <div class="launcher-input-row">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="launcherInput" class="launcher-input" type="text" placeholder="Buscar proyectos, repositorios, apps o comandos..." autocomplete="off" />
+        <span class="wb-kbd">ESC</span>
+      </div>
+      <div id="launcherResults" class="launcher-results"></div>
+    </div>
+  </div>
+
+  <!-- Lock Screen -->
+  <div id="lockScreen" class="lock-screen" aria-hidden="true">
+    <div id="lockClock" class="lock-clock">15:30</div>
+    <div id="lockDate" style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 10px;"></div>
+    <img class="lock-avatar" src="assets/img/perfilharry.jpeg" alt="Alexander Dheins" />
+    <div style="font-weight: 700; font-size: 1.05rem;">Alexander Dheins</div>
+    <div style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-secondary);">@Alexander-Dheins · sesión bloqueada</div>
+    <button id="btnUnlock" class="lock-unlock-btn" type="button">Desbloquear Escritorio</button>
+  </div>
+
+  <!-- Dunst-style Notifications Stack -->
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="os/js/data.js"></script>
+  <script src="os/js/lexos.js"></script>
 </body>
-
 </html>
