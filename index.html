@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Alexander Dheins</title>
   <meta name="description" content="Portafolio interactivo estilo sistema operativo Linux moderno de Alexander Dheins. Repositorios, proyectos en producción, terminal interactiva y accesos directos." />
   <meta name="theme-color" content="#050506" />
@@ -497,7 +497,7 @@
           <input id="rmSearchInput" class="nautilus-search-input" type="search" placeholder="Buscar en Repositorio..." aria-label="Buscar repositorios" />
         </div>
 
-        <button id="rmRefreshBtn" class="widget-action" type="button" title="Sincronizar con GitHub">↻ Sincronizar</button>
+        <button id="rmRefreshBtn" class="widget-action rm-sync-btn" type="button" title="Sincronizar con GitHub">↻ <span class="rm-sync-text">Sincronizar</span></button>
       </div>
 
       <div class="win-content nautilus-body">
@@ -552,7 +552,7 @@
 
       <div class="nautilus-statusbar">
         <span id="nautilusStatusCount">0 elementos</span>
-        <span>Doble clic en una fila para abrir · Clic en columnas para ordenar</span>
+        <span class="nautilus-status-hint">Doble clic en una fila para abrir · Clic en columnas para ordenar</span>
       </div>
     </section>
 

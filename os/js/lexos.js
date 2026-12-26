@@ -801,10 +801,11 @@
               ${repo.stargazers_count > 0 ? `<span class="nr-cell-mono" style="font-size:0.64rem;">★ ${repo.stargazers_count}</span>` : ""}
             </div>
             <span class="nr-sub">${escapeHtml(repo.description || "Repositorio público en GitHub.")}</span>
+            <span class="nr-mobile-meta">${escapeHtml(lang)} · ${formatRepoDate(repo.created_at)}</span>
           </div>
         </div>
 
-        <div class="nr-cell-mono">
+        <div class="nr-cell-mono nr-col-lang">
           <span class="repo-lang"><span class="lang-dot" style="background: ${langColor};"></span>${escapeHtml(lang)}</span>
         </div>
 
@@ -813,7 +814,7 @@
         <div class="nr-cell-mono nr-col-date" title="Creado el ${formatRepoDate(repo.created_at)}">${formatRepoDate(repo.created_at)}</div>
 
         <div class="nr-actions">
-          <button class="repo-btn" type="button" data-copy-clone="${escapeHtml(repo.html_url)}.git" title="Copiar git clone">clone</button>
+          <button class="repo-btn btn-clone-repo" type="button" data-copy-clone="${escapeHtml(repo.html_url)}.git" title="Copiar git clone">clone</button>
           ${hasLive ? `<a class="repo-btn demo" href="${cleanUrl}" data-internal-url="${escapeHtml(cleanUrl)}" data-internal-title="${escapeHtml(repo.name)}" data-internal-repo="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer">Demo</a>` : ""}
           <a class="repo-btn" href="${repo.html_url}" target="_blank" rel="noopener noreferrer">Git ↗</a>
         </div>

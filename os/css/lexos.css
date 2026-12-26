@@ -55,6 +55,7 @@ html,
 body {
   width: 100%;
   height: 100%;
+  height: 100dvh;
   overflow: hidden;
   background-color: var(--bg-base);
   color: var(--text-primary);
@@ -1355,13 +1356,13 @@ input {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  pointer-events: auto;
+  pointer-events: none;
   opacity: 0;
   transform: scale(0.95) translateY(14px);
   visibility: hidden;
   transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.2s;
 }
-.os-window.open { opacity: 1; transform: scale(1) translateY(0); visibility: visible; }
+.os-window.open { pointer-events: auto; opacity: 1; transform: scale(1) translateY(0); visibility: visible; }
 .os-window.maximized {
   top: calc(var(--topbar-h) + 18px) !important;
   left: 14px !important;
@@ -1618,6 +1619,13 @@ input {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+.nr-mobile-meta {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
 }
 .nr-cell-mono {
   font-family: var(--font-mono);
@@ -2465,36 +2473,372 @@ input {
 @keyframes toastIn { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: translateX(0); } }
 
 /* ==========================================================================
-   Responsive
+   Responsive — Tablet & Full Native Mobile Linux Shell
    ========================================================================== */
+@media (hover: none) {
+  .ws-btn::after,
+  .dock-preview-card {
+    display: none !important;
+  }
+}
+
 @media (max-width: 1320px) {
   .wb-active-win { display: none; }
 }
+
 @media (max-width: 1120px) {
   .widget-identity { grid-column: span 6; }
   .widget-telemetry { grid-column: span 6; }
   .widget-environment { grid-column: span 12; }
   .widget-repos { grid-column: span 7; }
   .widget-terminal { grid-column: span 5; }
-  .wb-telemetry { display: none; }
 }
+
 @media (max-width: 900px) {
-  .os-desktop { grid-template-columns: 1fr; padding: 8px 12px 18px; }
-  .desktop-icons { flex-direction: row; overflow-x: auto; justify-content: flex-start; padding-bottom: 4px; }
-  .desktop-icon { flex-shrink: 0; width: 84px; }
-  .widget-identity, .widget-telemetry, .widget-environment, .widget-repos, .widget-terminal { grid-column: span 12; }
-  .repo-cards-grid, .rm-grid { grid-template-columns: 1fr; }
-  .about-win-content { overflow: auto !important; display: block; }
-  .about-layout { height: auto; }
-  .about-main-col { height: auto; overflow-y: visible; padding-right: 0; }
-  .repo-manager-layout, .about-layout, .nautilus-layout { grid-template-columns: 1fr; }
-  .nautilus-list-head, .nautilus-row { grid-template-columns: minmax(150px, 1fr) 90px 120px; }
-  .nl-col-size, .nl-col-date, .nr-col-size, .nr-col-date { display: none; }
-  .nautilus-breadcrumb { display: none; }
-  .rm-sidebar { flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid var(--border-subtle); padding-right: 0; padding-bottom: 8px; }
-  .wb-socials { display: none; }
-  .waybar { grid-template-columns: auto 1fr auto; }
-  .dock-win-title { display: none; }
-  .dock-window-link { width: 36px; padding: 0; justify-content: center; }
-  .os-window { top: 60px !important; left: 10px !important; width: calc(100vw - 20px) !important; height: calc(100vh - 140px) !important; }
+  :root {
+    --topbar-h: 42px;
+    --dock-space: 68px;
+  }
+
+  .waybar {
+    top: 8px;
+    left: 10px;
+    right: 10px;
+    grid-template-columns: auto 1fr auto;
+    gap: 6px;
+  }
+
+  .os-desktop {
+    top: calc(var(--topbar-h) + 12px);
+    bottom: calc(var(--dock-space) + env(safe-area-inset-bottom, 0px));
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 12px 24px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .desktop-stage {
+    width: 100%;
+    min-height: auto;
+    align-items: center;
+  }
+
+  /* Desktop Idle Hero flows cleanly on mobile so it NEVER overlaps icons or dock */
+  .desktop-idle-hero {
+    position: static;
+    transform: none;
+    width: 100%;
+    padding-top: 8px;
+  }
+  .desktop-idle-hero.hidden {
+    display: none;
+  }
+  .idle-clock {
+    font-size: clamp(3rem, 13vw, 4.2rem);
+  }
+  .idle-date {
+    font-size: 0.9rem;
+  }
+
+  .desktop-icons {
+    flex-direction: row;
+    justify-content: center;
+    gap: 18px;
+    padding-top: 4px;
+    width: 100%;
+  }
+  .desktop-icon {
+    flex-shrink: 0;
+    width: 86px;
+    padding: 8px 4px;
+  }
+
+  /* Widgets Panel on Mobile */
+  .widgets-canvas {
+    gap: 12px;
+    padding-bottom: 12px;
+  }
+  .widget-identity,
+  .widget-telemetry,
+  .widget-environment,
+  .widget-repos,
+  .widget-terminal {
+    grid-column: span 12;
+  }
+  .repo-cards-grid {
+    grid-template-columns: 1fr;
+    max-height: 360px;
+  }
+
+  /* Full-Screen Native Mobile Floating Windows */
+  .os-window,
+  .os-browser-window {
+    top: 56px !important;
+    left: 8px !important;
+    right: 8px !important;
+    width: calc(100vw - 16px) !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-width: none !important;
+    height: calc(100dvh - 126px - env(safe-area-inset-bottom, 0px)) !important;
+    max-height: none !important;
+    border-radius: 16px;
+  }
+
+  .win-path-pill,
+  .win-ctrl.maximize {
+    display: none !important;
+  }
+  .win-titlebar {
+    padding: 0 10px 0 12px;
+    gap: 8px;
+  }
+  .win-title-center {
+    font-size: 0.76rem;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .win-title-center span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Mobile Profile Window */
+  .about-win-content {
+    overflow-y: auto !important;
+    display: block;
+    padding: 12px !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .about-layout {
+    grid-template-columns: 1fr;
+    height: auto;
+    gap: 14px;
+  }
+  .about-card {
+    padding: 14px 12px;
+  }
+  .about-main-col {
+    height: auto;
+    overflow-y: visible;
+    padding-right: 0;
+  }
+  .trajectory-timeline {
+    padding-left: 16px;
+  }
+  .traj-node {
+    left: -14px;
+  }
+
+  /* Mobile Nautilus File Explorer */
+  .nautilus-bar {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  .nautilus-breadcrumb {
+    display: none;
+  }
+  .nautilus-layout {
+    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+  }
+  .nautilus-layout .rm-sidebar {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 8px 10px;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .nautilus-layout .rm-sidebar::-webkit-scrollbar { display: none; }
+  .rm-sidebar-label { display: none; }
+  .rm-cat-btn {
+    padding: 6px 10px;
+    font-size: 0.74rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+    gap: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .nautilus-list-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 7px 12px;
+  }
+  .nl-col-lang,
+  .nl-col-size,
+  .nl-col-date,
+  .nr-col-lang,
+  .nr-col-size,
+  .nr-col-date,
+  .nautilus-status-hint {
+    display: none !important;
+  }
+  .nautilus-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .nr-mobile-meta {
+    display: block;
+  }
+  .nr-actions .btn-clone-repo {
+    display: none;
+  }
+
+  /* Mobile Built-in Browser */
+  .browser-toolbar {
+    padding: 6px 8px;
+    gap: 6px;
+  }
+  .browser-tab {
+    min-width: 82px;
+    max-width: 130px;
+    font-size: 0.71rem;
+  }
+  .browser-status-hint {
+    display: none;
+  }
+
+  /* Mobile CV PDF Viewer */
+  .cv-toolbar {
+    padding: 7px 10px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .cv-file-meta {
+    font-size: 0.68rem;
+  }
+
+  /* Mobile Dock */
+  .os-dock-wrapper {
+    bottom: max(8px, env(safe-area-inset-bottom, 0px));
+    max-width: calc(100vw - 14px);
+  }
+  .os-dock {
+    padding: 5px 6px;
+    gap: 4px;
+  }
+  .dock-win-title {
+    display: none;
+  }
+  .dock-window-link,
+  .dock-item.icon-only {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+  .dock-favicon {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (max-width: 680px) {
+  .waybar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    top: 6px;
+    left: 8px;
+    right: 8px;
+    gap: 4px;
+  }
+  .waybar-center {
+    display: none;
+  }
+  .waybar-group {
+    gap: 4px;
+  }
+  .wb-pill {
+    height: 34px;
+  }
+  .wb-logo-only,
+  .wb-icon-btn {
+    width: 34px;
+  }
+  .wb-logo-only img {
+    width: 24px;
+    height: 24px;
+  }
+  .wb-workspaces {
+    padding: 3px;
+    gap: 2px;
+  }
+  .ws-btn {
+    width: 31px;
+    height: 26px;
+  }
+  .wb-socials {
+    display: none;
+  }
+
+  /* Full-width centered Tray Popovers on Phones */
+  .tray-popover,
+  .net-popover,
+  .audio-popover,
+  .calendar-popover {
+    top: 50px;
+    left: 10px !important;
+    right: 10px !important;
+    width: auto !important;
+    transform: translateY(-8px);
+  }
+  .tray-popover.open,
+  .net-popover.open,
+  .audio-popover.open,
+  .calendar-popover.open {
+    transform: translateY(0);
+  }
+
+  /* Compact Browser & Sync buttons on Phones */
+  #btnBrowserBack,
+  #btnBrowserFwd,
+  #btnBrowserRepo,
+  .rm-sync-text {
+    display: none !important;
+  }
+
+  .apple-player {
+    width: min(334px, calc(100vw - 24px));
+    padding: 10px 13px;
+  }
+
+  .toast-stack {
+    left: 12px;
+    right: 12px;
+    bottom: 66px;
+    align-items: center;
+  }
+  .os-toast {
+    width: 100%;
+    max-width: 340px;
+  }
+}
+
+@media (max-width: 420px) {
+  .neofetch-grid,
+  .telemetry-meters,
+  .daemon-list {
+    grid-template-columns: 1fr;
+  }
+  .identity-stats {
+    gap: 6px;
+  }
+  .os-widget {
+    padding: 13px 14px;
+  }
+  .traj-top {
+    flex-wrap: wrap;
+  }
 }
