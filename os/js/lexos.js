@@ -100,15 +100,50 @@
   }
 
   // =========================================================================
-  // 2. Wallpaper & Accent Theme Engine (Green, Dark Blue, White, Gruvbox)
+  // 2. Smooth 4-Second Crossfade Wallpaper Loop & Accent Theme Engine
   // =========================================================================
-  function applyWallpaper(wallId, silent = false) {
+  let wallLoopTimer = null;
+
+  function buildWallpaperSlides() {
+    const wallEl = $("#osWallpaper");
+    if (!wallEl) return;
+
+    // Remove previous slides if any and inject stacked crossfade layers
+    wallEl.querySelectorAll(".wallpaper-slide").forEach((el) => el.remove());
+    const fragment = document.createDocumentFragment();
+    CONFIG.wallpapers.forEach((w, idx) => {
+      const slide = document.createElement("div");
+      slide.className = `wallpaper-slide${idx === 0 ? " active" : ""}`;
+      slide.dataset.wallSlide = w.id;
+      slide.style.backgroundImage = `url("${w.src}")`;
+      fragment.appendChild(slide);
+    });
+    wallEl.prepend(fragment);
+  }
+
+  function startWallpaperLoop() {
+    clearInterval(wallLoopTimer);
+    const intervalMs = Number(CONFIG.wallpaperIntervalMs || 4000);
+    wallLoopTimer = setInterval(() => {
+      if (document.hidden) return;
+      const nextIdx = (state.wallIndex + 1) % CONFIG.wallpapers.length;
+      applyWallpaper(CONFIG.wallpapers[nextIdx].id, true, false);
+    }, intervalMs);
+  }
+
+  function applyWallpaper(wallId, silent = false, resetLoop = true) {
     const wall = CONFIG.wallpapers.find((w) => w.id === wallId) || CONFIG.wallpapers[0];
     state.wallIndex = CONFIG.wallpapers.findIndex((w) => w.id === wall.id);
-    $("#osWallpaper")?.setAttribute("data-wall", wall.id);
-    localStorage.setItem("os_wall_v2", wall.id);
+
+    const wallEl = $("#osWallpaper");
+    wallEl?.setAttribute("data-wall", wall.id);
+    $$(".wallpaper-slide").forEach((slide) => {
+      slide.classList.toggle("active", slide.dataset.wallSlide === wall.id);
+    });
     $$(".wall-thumb").forEach((b) => b.classList.toggle("active", b.dataset.wall === wall.id));
-    if (!silent) showToast("HyprPaper", `Fondo actualizado: ${wall.name}`);
+
+    if (resetLoop) startWallpaperLoop();
+    if (!silent) showToast("HyprPaper", `Fondo: ${wall.name}`);
   }
 
   function applyAccent(accentId, silent = false) {
@@ -123,6 +158,7 @@
   }
 
   function initAppearanceControls() {
+    buildWallpaperSlides();
     const thumbs = $("#wallThumbs");
     const dots = $("#accentDots");
 
@@ -142,7 +178,7 @@
         .join("");
       thumbs.addEventListener("click", (e) => {
         const btn = e.target.closest(".wall-thumb");
-        if (btn) applyWallpaper(btn.dataset.wall);
+        if (btn) applyWallpaper(btn.dataset.wall, false, true);
       });
     }
 
@@ -166,7 +202,7 @@
       });
     }
 
-    applyWallpaper(localStorage.getItem("os_wall_v2") || "misti", true);
+    applyWallpaper(CONFIG.wallpapers[0].id, true, true);
     applyAccent(localStorage.getItem("os_accent_v2") || "green", true);
   }
 

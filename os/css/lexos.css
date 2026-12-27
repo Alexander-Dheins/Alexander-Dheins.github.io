@@ -81,48 +81,46 @@ input {
 ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.45); }
 
 /* ==========================================================================
-   Wallpaper Engine
+   Wallpaper Engine — Smooth 4-Second Crossfade Slideshow
    ========================================================================== */
 .os-wallpaper {
   position: fixed;
   inset: 0;
   z-index: 0;
-  background-size: cover;
-  background-position: center;
-  transition: opacity 0.45s ease;
+  background-color: #050506;
   overflow: hidden;
 }
 
-.os-wallpaper[data-wall="hypr-void"] {
-  background:
-    radial-gradient(ellipse 64% 52% at 20% 20%, rgba(255, 255, 255, 0.06), transparent 62%),
-    radial-gradient(ellipse 52% 48% at 84% 78%, rgba(34, 197, 94, 0.09), transparent 60%),
-    linear-gradient(155deg, #000000 0%, #0a0a0c 52%, #030304 100%);
+.wallpaper-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 1.35s cubic-bezier(0.4, 0, 0.2, 1), transform 5.2s ease-out;
+  will-change: opacity, transform;
+}
+.wallpaper-slide.active {
+  opacity: 1;
+  transform: scale(1);
 }
 
-.os-wallpaper[data-wall="aurora"] {
-  background:
-    radial-gradient(ellipse 60% 48% at 78% 18%, rgba(34, 197, 94, 0.18), transparent 60%),
-    radial-gradient(ellipse 50% 45% at 22% 72%, rgba(255, 255, 255, 0.04), transparent 60%),
-    linear-gradient(160deg, #000000 0%, #0a0c0b 52%, #030304 100%);
-}
-
-.os-wallpaper[data-wall="misti"] {
-  background-image:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.46) 0%, rgba(0, 0, 0, 0.28) 48%, rgba(0, 0, 0, 0.72) 100%),
-    url("../../assets/img/misti-bg.jpg");
-}
-
-.os-wallpaper[data-wall="plaza"] {
-  background-image:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.52) 0%, rgba(0, 0, 0, 0.34) 48%, rgba(0, 0, 0, 0.78) 100%),
-    url("../../assets/img/plaza-bg.jpg");
+/* Balanced atmospheric dark vignette so UI stays crisp over bright & sunset photos */
+.os-wallpaper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.44) 0%, rgba(0, 0, 0, 0.28) 48%, rgba(0, 0, 0, 0.7) 100%);
+  pointer-events: none;
 }
 
 .os-wallpaper::after {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 2;
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
@@ -133,9 +131,10 @@ input {
 
 .wallpaper-orb {
   position: absolute;
+  z-index: 2;
   border-radius: 50%;
   filter: blur(95px);
-  opacity: 0.2;
+  opacity: 0.16;
   pointer-events: none;
   animation: orbDrift 20s ease-in-out infinite alternate;
 }

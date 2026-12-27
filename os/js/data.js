@@ -99,34 +99,37 @@ window.LEXOS_CONFIG = {
     {
       id: "misti",
       name: "Arequipa Misti",
-      tag: "Local",
+      tag: "Arequipa",
       type: "image",
       src: "assets/img/misti-bg.jpg",
       preview: "url('assets/img/misti-bg.jpg')"
     },
     {
-      id: "plaza",
-      name: "Plaza Twilight",
-      tag: "Local",
+      id: "ocean-sunset",
+      name: "Atardecer en el Mar",
+      tag: "Océano",
       type: "image",
-      src: "assets/img/plaza-bg.jpg",
-      preview: "url('assets/img/plaza-bg.jpg')"
+      src: "assets/img/wallpapers/ocean-sunset.jpg",
+      preview: "url('assets/img/wallpapers/ocean-sunset.jpg')"
     },
     {
-      id: "hypr-void",
-      name: "Obsidian Matte",
-      tag: "Black",
-      type: "gradient",
-      preview: "radial-gradient(circle at 22% 20%, #1c1c20 0%, #0a0a0c 52%, #000000 100%)"
+      id: "city-sunset",
+      name: "Ciudad al Atardecer",
+      tag: "Urbano",
+      type: "image",
+      src: "assets/img/wallpapers/city-sunset.jpg",
+      preview: "url('assets/img/wallpapers/city-sunset.jpg')"
     },
     {
-      id: "aurora",
-      name: "Emerald Black",
-      tag: "Linux",
-      type: "gradient",
-      preview: "radial-gradient(circle at 78% 18%, #0d3320 0%, #090a0c 50%, #000000 100%)"
+      id: "alpine-mtb",
+      name: "Montaña MTB",
+      tag: "Aventura",
+      type: "image",
+      src: "assets/img/wallpapers/alpine-mtb.jpg",
+      preview: "url('assets/img/wallpapers/alpine-mtb.jpg')"
     }
   ],
+  wallpaperIntervalMs: 4000,
 
   /* Acentos Linux: Verde, Azul Oscuro/Intenso, Blanco (reemplaza Catppuccin) y Gruvbox */
   accents: [
