@@ -688,7 +688,12 @@
       }
 
       if (userData && typeof userData.public_repos === "number") {
-        state.profile = { public_repos: userData.public_repos, followers: userData.followers || 0 };
+        state.profile = {
+          public_repos: userData.public_repos,
+          followers: userData.followers || 0,
+          avatar_url: userData.avatar_url || CONFIG.user.avatar
+        };
+        applyProfileAvatar(state.profile.avatar_url);
       }
 
       localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), repos: state.repos, profile: state.profile }));
@@ -1067,9 +1072,20 @@
     }
   }
 
+  function applyProfileAvatar(url) {
+    if (!url) return;
+    ["#aboutAvatarImg", "#idAvatar", "#lockAvatarImg"].forEach((sel) => {
+      const img = $(sel);
+      if (img && img.src !== url) img.src = url;
+    });
+  }
+
   function closeWindow(winId) {
     const win = $(`#${winId}`);
     if (!win) return;
+    if (winId === "win-about") {
+      try { localStorage.setItem("os_profile_dismissed_at", String(Date.now())); } catch (_) {}
+    }
     if (winId === "win-cv") {
       const pdfFrame = $("#cvPdfIframe");
       if (pdfFrame) pdfFrame.removeAttribute("src");
@@ -1745,12 +1761,42 @@
     });
   }
 
+  function initAutoOpenProfile() {
+    const cooldownHours = Number(CONFIG.user.profileAutoOpenCooldownHours || 6);
+    const cooldownMs = cooldownHours * 60 * 60 * 1000;
+    const now = Date.now();
+
+    let isReload = false;
+    try {
+      const nav = performance.getEntriesByType?.("navigation")?.[0];
+      if (nav && nav.type === "reload") isReload = true;
+    } catch (_) {}
+
+    const seenInSession = sessionStorage.getItem("os_profile_seen") === "1";
+    const dismissedAt = Number(localStorage.getItem("os_profile_dismissed_at") || 0);
+    const lastAutoAt = Number(localStorage.getItem("os_profile_last_auto") || 0);
+    const lastInteraction = Math.max(dismissedAt, lastAutoAt);
+    const withinCooldown = lastInteraction > 0 && now - lastInteraction < cooldownMs;
+
+    // Do not reopen on page reload or while within cooldown after user closed/saw it
+    if (isReload || seenInSession || withinCooldown) {
+      return;
+    }
+
+    openWindow("win-about");
+    try {
+      sessionStorage.setItem("os_profile_seen", "1");
+      localStorage.setItem("os_profile_last_auto", String(now));
+    } catch (_) {}
+  }
+
   // =========================================================================
   // Bootstrap
   // =========================================================================
   function init() {
     initBootScreen();
     initAppearanceControls();
+    applyProfileAvatar(CONFIG.user.avatar);
     updateClocks();
     setInterval(updateClocks, 1000);
     renderCalendar();
@@ -1765,6 +1811,7 @@
     initAudioPlayer();
     initLauncherAndPopovers();
     renderAllRepoViews();
+    initAutoOpenProfile();
     syncGitHubRepos(false);
     fetchPublicIp();
   }
