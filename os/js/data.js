@@ -129,7 +129,7 @@ window.LEXOS_CONFIG = {
       preview: "url('assets/img/wallpapers/alpine-mtb.jpg')"
     }
   ],
-  wallpaperIntervalMs: 4000,
+  wallpaperIntervalMs: 6000,
 
   /* Acentos Linux: Verde, Azul Oscuro/Intenso, Blanco (reemplaza Catppuccin) y Gruvbox */
   accents: [
