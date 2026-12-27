@@ -121,15 +121,15 @@ window.LEXOS_CONFIG = {
       preview: "url('assets/img/wallpapers/city-sunset.jpg')"
     },
     {
-      id: "alpine-mtb",
-      name: "Montaña MTB",
-      tag: "Aventura",
+      id: "fuji-clouds",
+      name: "Monte Fuji",
+      tag: "Amanecer",
       type: "image",
-      src: "assets/img/wallpapers/alpine-mtb.jpg",
-      preview: "url('assets/img/wallpapers/alpine-mtb.jpg')"
+      src: "assets/img/wallpapers/fuji-clouds.jpg",
+      preview: "url('assets/img/wallpapers/fuji-clouds.jpg')"
     }
   ],
-  wallpaperIntervalMs: 6000,
+  wallpaperIntervalMs: 8000,
 
   /* Acentos Linux: Verde, Azul Oscuro/Intenso, Blanco (reemplaza Catppuccin) y Gruvbox */
   accents: [
