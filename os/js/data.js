@@ -46,7 +46,7 @@ window.LEXOS_CONFIG = {
     {
       period: "ENE. 2026 — ACTUALIDAD",
       current: true,
-      role: "Analista de Infraestructura de TI Jr.",
+      role: "Analista de Infraestructura de TI",
       company: "Dimarza Corporación · Presencial",
       summary: "Creación de soluciones tecnológicas para mejora de data centers, optimización de redes y seguridad informática. Diseño y desarrollo de plataforma core con PHP, React y PostgreSQL."
     },
