@@ -131,8 +131,16 @@ window.LEXOS_CONFIG = {
   ],
   wallpaperIntervalMs: 8000,
 
-  /* Acentos Linux: Verde, Azul Oscuro/Intenso, Blanco (reemplaza Catppuccin) y Gruvbox */
+  /* Acentos Linux: Blanco Puro (predeterminado), Verde, Azul Profundo y Gruvbox */
   accents: [
+    {
+      id: "white",
+      name: "Blanco Puro",
+      hex: "#f8fafc",
+      onAccent: "#05080f",
+      soft: "rgba(248, 250, 252, 0.16)",
+      glow: "rgba(248, 250, 252, 0.30)"
+    },
     {
       id: "green",
       name: "Verde Linux",
@@ -148,14 +156,6 @@ window.LEXOS_CONFIG = {
       onAccent: "#ffffff",
       soft: "rgba(37, 99, 235, 0.22)",
       glow: "rgba(37, 99, 235, 0.42)"
-    },
-    {
-      id: "white",
-      name: "Blanco Puro",
-      hex: "#f8fafc",
-      onAccent: "#05080f",
-      soft: "rgba(248, 250, 252, 0.16)",
-      glow: "rgba(248, 250, 252, 0.30)"
     },
     {
       id: "amber",

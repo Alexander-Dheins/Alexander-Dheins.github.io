@@ -152,7 +152,7 @@
     document.documentElement.style.setProperty("--on-accent", acc.onAccent || "#031208");
     document.documentElement.style.setProperty("--accent-soft", acc.soft);
     document.documentElement.style.setProperty("--accent-glow", acc.glow);
-    localStorage.setItem("os_accent_v2", acc.id);
+    localStorage.setItem("os_accent_v3", acc.id);
     $$(".accent-dot").forEach((b) => b.classList.toggle("active", b.dataset.accent === acc.id));
     if (!silent) showToast("Tema Linux", `Acento aplicado: ${acc.name}`);
   }
@@ -203,7 +203,7 @@
     }
 
     applyWallpaper(CONFIG.wallpapers[0].id, true, true);
-    applyAccent(localStorage.getItem("os_accent_v2") || "green", true);
+    applyAccent(localStorage.getItem("os_accent_v3") || "white", true);
   }
 
   // =========================================================================

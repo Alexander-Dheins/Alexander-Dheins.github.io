@@ -19,10 +19,10 @@
   --text-secondary: #a1a1aa;
   --text-muted: #71717a;
 
-  --accent: #22c55e;
-  --on-accent: #031208;
-  --accent-soft: rgba(34, 197, 94, 0.16);
-  --accent-glow: rgba(34, 197, 94, 0.34);
+  --accent: #f8fafc;
+  --on-accent: #05080f;
+  --accent-soft: rgba(248, 250, 252, 0.16);
+  --accent-glow: rgba(248, 250, 252, 0.30);
 
   --green: #22c55e;
   --amber: #f59e0b;
